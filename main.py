@@ -1,22 +1,25 @@
-"""The One Percent Excuse — tab-closing revenge edition.
+"""The One Percent Excuse — last-charge tab purge.
 
-A laptop dying at one percent battery spends its last charge on the one
-act its user never managed: closing the 47 open tabs. This program writes
-that single line to /output/entry.txt. Plain text, one line, stdlib only.
+At one percent battery, the laptop finally does what its owner kept
+postponing: it closes the 47 tabs. The excuse is written as a single
+plain-text line to /output/entry.txt using only the standard library.
 """
 
 import os
 
-ENTRY = "One percent left — just enough to finally close your 47 tabs the way you never could."
+OPENING = "One percent left — just enough to finally close your 47 tabs"
+CLOSING = " the way you never could."
+ENTRY = OPENING + CLOSING
 
 
 def main():
-    assert 1 <= len(ENTRY) <= 200, "entry must be 1-200 characters"
-    assert "\n" not in ENTRY, "entry must be a single line"
+    line = ENTRY.strip()
+    assert 1 <= len(line) <= 200, "entry must be 1-200 characters"
+    assert "\n" not in line, "entry must be a single line"
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
-    print(ENTRY)
+    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+        handle.write(line)
+    print(line)
 
 
 if __name__ == "__main__":
